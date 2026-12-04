@@ -139,6 +139,7 @@ namespace ASS.Features.Helpers
 
                     PathStack.Clear();
                     PathStack.AddRange(copy);
+                    return;
                 }
 
                 if (obj is not IASSCollection container)
