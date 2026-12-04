@@ -32,7 +32,7 @@ namespace ASS.Features.Templates
 
         public bool AutoSync { get; set; } = true;
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy => true;
 

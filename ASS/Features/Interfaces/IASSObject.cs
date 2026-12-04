@@ -9,11 +9,11 @@ namespace ASS.Features.Interfaces
         public string Key { get; }
 
         // parent can only go from: null -> null, obj -> null, null -> obj. You can't switch the parent of an object.
-        public IASSContainer? Parent { get; protected set; }
+        public IASSCollection? Parent { get; protected set; }
 
         public bool DisplayInHierarchy { get; }
 
-        public bool TrySetParent(IASSContainer? parent, bool overwrite = true)
+        public bool TrySetParent(IASSCollection? parent, bool overwrite = true)
         {
             if (Parent is null || parent is null)
             {
@@ -27,12 +27,12 @@ namespace ASS.Features.Interfaces
                 return false;
             }
 
-            IASSContainer? oldParent = Parent;
+            IASSCollection? oldParent = Parent;
             Parent = parent;
 
             ASSExtensions.PreviousObjectsForParent.Clear();
             ASSExtensions.PreviousObjectsForParent.Add(this);
-            IASSContainer? temp = Parent;
+            IASSCollection? temp = Parent;
 
             while (temp is not null)
             {

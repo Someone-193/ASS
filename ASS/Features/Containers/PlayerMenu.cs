@@ -10,7 +10,7 @@ namespace ASS.Features.Containers
     using LabApi.Features.Console;
     using LabApi.Features.Wrappers;
 
-    public class PlayerMenu : IASSContainer
+    public class PlayerMenu : IASSCollection
     {
         private PlayerMenu(string key, ASSGenerator<PlayerMenu> generator)
         {
@@ -28,7 +28,7 @@ namespace ASS.Features.Containers
 
         public Dictionary<Player, List<IASSObject>> Children { get; } = [];
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

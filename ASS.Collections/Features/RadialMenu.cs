@@ -13,7 +13,7 @@ namespace ASS.Collections.Features
 
     // TODO: hints r bad. Wait for displaykit
     [Fluent]
-    public partial class RadialMenu : IASSContainer, IDisposable
+    public partial class RadialMenu : IASSCollection, IDisposable
     {
         private readonly CoroutineHandle coroutine;
 
@@ -64,7 +64,7 @@ namespace ASS.Collections.Features
         [Fluent]
         public Action<Player, int, string>? Handler { get; set; }
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy => true;
 

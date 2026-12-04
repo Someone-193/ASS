@@ -6,7 +6,7 @@ namespace ASS.Features.Containers
 
     public delegate IEnumerable<IASSObject> ASSGenerator<in T>(T source, Player player);
 
-    public class TemplateGenerator : IASSContainer
+    public class TemplateGenerator : IASSCollection
     {
         private TemplateGenerator(string key, ASSGenerator<TemplateGenerator> generator)
         {
@@ -16,7 +16,7 @@ namespace ASS.Features.Containers
 
         public string Key { get; }
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

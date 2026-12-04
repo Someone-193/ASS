@@ -118,7 +118,7 @@ namespace ASS.Features.Helpers
                     return;
                 }
 
-                if (obj is not IASSContainer container)
+                if (obj is not IASSCollection container)
                 {
                     Logger.Warn($"Unknown ASS object {obj}!");
                     return;

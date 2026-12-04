@@ -7,7 +7,7 @@ namespace ASS.Features.Parsers
 
     using LabApi.Features.Wrappers;
 
-    public abstract class ASSParser : IASSContainer
+    public abstract class ASSParser : IASSCollection
     {
         protected ASSParser(string key) => Key = key;
 
@@ -17,7 +17,7 @@ namespace ASS.Features.Parsers
 
         public bool IgnoreInitialResponses { get; set; } = true;
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

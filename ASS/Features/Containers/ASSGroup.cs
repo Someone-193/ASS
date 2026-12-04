@@ -10,7 +10,7 @@ namespace ASS.Features.Containers
     using LabApi.Features.Console;
     using LabApi.Features.Wrappers;
 
-    public class ASSGroup : IASSContainer
+    public class ASSGroup : IASSCollection
     {
         private readonly List<IASSObject> children = [];
 
@@ -22,7 +22,7 @@ namespace ASS.Features.Containers
 
         public ReadOnlyCollection<IASSObject> Children => new(children);
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

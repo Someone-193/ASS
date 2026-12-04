@@ -16,9 +16,9 @@ namespace ASS.Collections.Features
     /// <para>One way to use this, is to let this generator represent a menu for a particular instance of an object. (Say a Type named <b>Car</b>).</para>
     /// <para>When <see cref="Generator"/> is invoked then, you can call <see cref="SetState"/> to set the state of the player to the <b>Car</b> sent to the player.</para>
     /// <para>Now you can compare in <see cref="Validator"/> the last <b>Car</b> sent to the player versus a static <see cref="Dictionary{Player,Car}"/> you control.</para>
-    /// <para>If <see cref="Validator"/> returns <see langword="null"/>, then new settings are generated and cached, and you update the player's State again.</para>
+    /// <para>If <see cref="Validator"/> returns <see langword="false"/>, then new settings are generated and cached, and you update the player's State again.</para>
     /// </remarks>
-    public class SmartGenerator : IASSContainer
+    public class SmartGenerator : IASSCollection
     {
         private readonly Dictionary<Player, IASSObject[]> caches = new();
         private readonly Dictionary<Player, object?> states = new();
@@ -32,7 +32,7 @@ namespace ASS.Collections.Features
 
         public string Key { get; }
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

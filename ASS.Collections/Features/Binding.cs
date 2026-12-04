@@ -28,7 +28,7 @@ namespace ASS.Collections.Features
     /// A complex class that essentially converts every property, field, or method of a target object into a TextInput or Button.
     /// </summary>
     [Fluent]
-    public partial class Binding : IASSContainer
+    public partial class Binding : IASSCollection
     {
         private readonly Dictionary<string, MemberInfo> members = new();
         private readonly List<IASSObject> children = [];
@@ -139,7 +139,7 @@ namespace ASS.Collections.Features
 
         public ObservableCollection<string> Whitelist { get; } = [];
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

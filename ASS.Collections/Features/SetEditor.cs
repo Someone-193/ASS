@@ -28,7 +28,7 @@ namespace ASS.Collections.Features
 
     // this kids, is why YOU DONT CRAM 1000 LINES OF CODE IN A SINGLE FILE AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
     // I'm being fr, if you want to try and fix this somehow, just ping me on discord or something. This thing needs a full rewrite. (But at least it works, and it's pretty cool!)
-    public partial class SetEditor : IASSContainer
+    public partial class SetEditor : IASSCollection
     {
         private const string NullKeyword = "<color=#6C95EB>null</color>";
 
@@ -135,7 +135,7 @@ namespace ASS.Collections.Features
         [Fluent]
         public bool UseClipboard { get; set; }
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 

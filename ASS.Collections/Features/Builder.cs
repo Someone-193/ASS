@@ -20,7 +20,7 @@ namespace ASS.Collections.Features
     /// <see cref="Binding"/>, but for constructors.
     /// </summary>
     [Fluent]
-    public partial class Builder : IASSContainer
+    public partial class Builder : IASSCollection
     {
         private readonly List<ParameterInfo> parameters = [];
         private readonly List<IASSObject> objects = [];
@@ -72,7 +72,7 @@ namespace ASS.Collections.Features
         [Fluent(false)]
         public bool SuppressLogs { get; set; } = true;
 
-        public IASSContainer? Parent { get; set; }
+        public IASSCollection? Parent { get; set; }
 
         public bool DisplayInHierarchy { get; set; } = true;
 
