@@ -6,6 +6,7 @@ namespace ASS.Features.Helpers
     using System.Security.Cryptography;
     using System.Text;
 
+    using ASS.Features.Collections;
     using ASS.Features.Instances;
     using ASS.Features.Interfaces;
     using ASS.Features.Templates;
@@ -65,30 +66,7 @@ namespace ASS.Features.Helpers
             {
                 // properly initialize Path Stack, regardless of wherever the provided object is from.
                 if (obj.Parent is not null)
-                {
-                    Logger.Debug("Initializing Path Stack", Main.Debug);
-
-                    // we use a list for easy reversing + less heap allocation over time.
-                    PathStackInitializer.Clear();
-
-                    IASSObject? parent = obj.Parent;
-
-                    while (parent is not null)
-                    {
-                        PathStackInitializer.Add(parent);
-                        parent = parent.Parent;
-                    }
-
-                    PathStackInitializer.Reverse();
-
-                    foreach (IASSObject path in PathStackInitializer)
-                    {
-                        if (!path.DisplayInHierarchy)
-                            continue;
-
-                        PathStack.Add(path.Key);
-                    }
-                }
+                    Prepare(obj);
 
                 Process(obj);
 
@@ -96,6 +74,32 @@ namespace ASS.Features.Helpers
             }
 
             return builtSettings;
+
+            void Prepare(IASSObject obj)
+            {
+                Logger.Debug("Initializing Path Stack", Main.Debug);
+
+                // we use a list for easy reversing + less heap allocation over time.
+                PathStackInitializer.Clear();
+
+                IASSObject? parent = obj.Parent;
+
+                while (parent is not null)
+                {
+                    PathStackInitializer.Add(parent);
+                    parent = parent.Parent;
+                }
+
+                PathStackInitializer.Reverse();
+
+                foreach (IASSObject path in PathStackInitializer)
+                {
+                    if (!path.DisplayInHierarchy)
+                        continue;
+
+                    PathStack.Add(path.Key);
+                }
+            }
 
             // a DFS on visible settings.
             void Process(IASSObject obj)
@@ -116,6 +120,25 @@ namespace ASS.Features.Helpers
 
                     builtSettings.Add(template.CreateInstance(viewer, id));
                     return;
+                }
+
+                // basically, a hierarchical reference to another object. So it uses the same IDs despite being used elsewhere in the hierarchy.
+                if (obj is Reference reference)
+                {
+                    string[] copy = PathStack.ToArray();
+
+                    foreach (IASSObject target in reference.Targets)
+                    {
+                        PathStack.Clear();
+
+                        if (target.Parent is not null)
+                            Prepare(target);
+
+                        Process(target);
+                    }
+
+                    PathStack.Clear();
+                    PathStack.AddRange(copy);
                 }
 
                 if (obj is not IASSCollection container)
