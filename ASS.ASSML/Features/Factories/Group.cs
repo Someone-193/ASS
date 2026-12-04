@@ -3,7 +3,7 @@ namespace ASS.ASSML.Features.Factories
     using System.Collections.Generic;
     using System.Linq;
     using System.Xml.Linq;
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Interfaces;
 
     public static class Group

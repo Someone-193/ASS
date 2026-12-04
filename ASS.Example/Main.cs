@@ -6,7 +6,7 @@
     using ASS.Example.DefaultExample;
     using ASS.Example.PagesExamples;
     using ASS.Example.PlayerMenuExamples;
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Templates;
 
     using LabApi.Events.Handlers;

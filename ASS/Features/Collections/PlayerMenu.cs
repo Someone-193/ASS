@@ -1,4 +1,4 @@
-namespace ASS.Features.Containers
+namespace ASS.Features.Collections
 {
     using System;
     using System.Collections.Generic;

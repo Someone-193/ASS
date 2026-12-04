@@ -6,7 +6,7 @@ namespace ASS.Example.PlayerMenuExamples
     using System.Linq;
 
     using ASS.Features;
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Instances;
     using ASS.Features.Interfaces;
     using ASS.Features.Templates;

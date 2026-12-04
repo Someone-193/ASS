@@ -2,7 +2,7 @@ namespace ASS.Example.DefaultExample
 {
     using System.Collections.Generic;
 
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Instances;
     using ASS.Features.Interfaces;
     using ASS.Features.Templates;

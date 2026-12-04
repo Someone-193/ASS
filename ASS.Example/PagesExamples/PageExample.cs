@@ -1,7 +1,7 @@
 namespace ASS.Example.PagesExamples
 {
     using ASS.Collections.Features.Pages;
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Instances;
     using ASS.Features.Templates;
 

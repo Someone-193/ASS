@@ -4,7 +4,7 @@ namespace ASS.Collections.Features
     using System.Collections.Generic;
     using System.Linq;
 
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Interfaces;
 
     using LabApi.Features.Wrappers;

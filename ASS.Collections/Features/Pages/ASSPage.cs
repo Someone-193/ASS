@@ -5,7 +5,7 @@ namespace ASS.Collections.Features.Pages
 
     using ASS.Events.EventArgs;
     using ASS.Features;
-    using ASS.Features.Containers;
+    using ASS.Features.Collections;
     using ASS.Features.Interfaces;
 
     using LabApi.Features.Wrappers;
