@@ -13,6 +13,7 @@ namespace ASS.Collections.Features
 
     // TODO: hints r bad. Wait for displaykit
     [Fluent]
+    [Obsolete("This collection will not work until DisplayKit comes out.")]
     public partial class RadialMenu : IASSCollection, IDisposable
     {
         private readonly CoroutineHandle coroutine;
