@@ -12,6 +12,7 @@ namespace ASS.Example.PlayerMenuExamples
     using ASS.Features.Templates;
 
     using Interactables.Interobjects.DoorUtils;
+    using InventorySystem.Items;
 
     using LabApi.Events.Arguments.PlayerEvents;
     using LabApi.Features.Wrappers;

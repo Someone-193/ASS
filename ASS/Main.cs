@@ -24,6 +24,8 @@
 
     using UserSettings.ServerSpecific;
 
+    using Utils.Networking;
+
     public class Main : Plugin<Config>
     {
         private static readonly Action HandlerAction = () => NetworkServer.ReplaceHandler<SSSClientResponse>(ASSNetworking.ProcessResponseMessage);
@@ -94,7 +96,7 @@
 
             ServerSpecificSettingsSync.ServerOnStatusReceived += ASSNetworking.OnStatusReceived;
 
-            CustomNetworkManager.OnClientReady += HandlerAction;
+            NetworkUtils.RegisterHandlers += HandlerAction;
 
             PlayerEvents.Joined += Joined.OnJoined;
             PlayerEvents.Left += Left.OnLeft;
@@ -115,7 +117,7 @@
 
             ServerSpecificSettingsSync.ServerOnStatusReceived -= ASSNetworking.OnStatusReceived;
 
-            CustomNetworkManager.OnClientReady -= HandlerAction;
+            NetworkUtils.RegisterHandlers -= HandlerAction;
 
             PlayerEvents.Joined -= Joined.OnJoined;
             PlayerEvents.Left -= Left.OnLeft;
