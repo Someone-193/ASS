@@ -2,83 +2,109 @@ namespace ASS.Features.Collections
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
+    using System.Collections.ObjectModel;
 
-    using ASS.Features.Settings;
+    using ASS.Features.Helpers;
+    using ASS.Features.Interfaces;
 
+    using LabApi.Features.Console;
     using LabApi.Features.Wrappers;
 
-    using NorthwoodLib.Pools;
-
-    public class ASSGroup
+    public class ASSGroup : IASSCollection
     {
-        public ASSGroup(IEnumerable<ASSBase> settings, int priority = 0, Predicate<Player>? viewers = null, IEnumerable<ASSGroup>? subGroups = null)
+        private readonly List<IASSObject> children = [];
+
+        private ASSGroup(string key) => Key = key;
+
+        public string Key { get; }
+
+        public Predicate<Player>? Condition { get; set; }
+
+        public ReadOnlyCollection<IASSObject> Children => new(children);
+
+        public IASSCollection? Parent { get; set; }
+
+        public bool DisplayInHierarchy { get; set; } = true;
+
+        public static ASSGroup Create(string key) => new(key);
+
+        public ASSGroup AddChild(IASSObject child)
         {
-            Settings = settings.ToList();
-            Priority = priority;
-            Viewers = viewers;
-            SubGroups = subGroups?.ToList();
+            if (children.Contains(child) || !child.TrySetParent(this))
+                return this;
+
+            children.Add(child);
+            return this;
         }
 
-        public List<ASSBase> Settings { get; set; }
-
-        public int Priority { get; set; }
-
-        public Predicate<Player>? Viewers { get; set; }
-
-        public List<ASSGroup>? SubGroups { get; set; }
-
-        public List<ASSBase> GetAllSettings()
+        public ASSGroup RemoveChild(IASSObject child)
         {
-            List<ASSBase> settings = [];
-            List<ASSGroup> previousGroups = ListPool<ASSGroup>.Shared.Rent();
-            InternalGetAllSettings(settings, previousGroups);
-            ListPool<ASSGroup>.Shared.Return(previousGroups);
-            return settings;
+            if (children.Remove(child))
+                child.TrySetParent(null);
+
+            return this;
         }
 
-        public List<ASSBase> GetViewableSettingsOrdered(Player? viewer)
+        public ASSGroup ClearChildren()
         {
-            if (viewer == null)
+            foreach (IASSObject child in children)
+                child.TrySetParent(null);
+
+            children.Clear();
+            return this;
+        }
+
+        public ASSGroup WithChildren(IASSObject[] newChildren) => WithChildren((IEnumerable<IASSObject>)newChildren);
+
+        public ASSGroup WithChildren(IEnumerable<IASSObject> newChildren)
+        {
+            foreach (IASSObject child in newChildren)
+            {
+                if (child.Parent is not null)
+                    throw new InvalidOperationException("An object cannot be the child of two containers!");
+
+                if (child.TrySetParent(this))
+                    children.Add(child);
+            }
+
+            return this;
+        }
+
+        public ASSGroup WithCondition(Predicate<Player> predicate)
+        {
+            Condition = predicate;
+            return this;
+        }
+
+        public ASSGroup Register(int priority, IEnumerable<Player>? toUpdate = null)
+        {
+            ASSManagement.RegisterObject(this, priority, toUpdate);
+            return this;
+        }
+
+        public ASSGroup Unregister(IEnumerable<Player>? toUpdate = null)
+        {
+            ASSManagement.UnregisterObject(this, toUpdate);
+            return this;
+        }
+
+        public IEnumerable<IASSObject> GetChildren(Player viewer)
+        {
+            if (Condition is null)
+                return children;
+
+            try
+            {
+                if (Condition(viewer))
+                    return children;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex);
                 return [];
-            List<ASSBase> settings = [];
-            List<ASSGroup> previousGroups = ListPool<ASSGroup>.Shared.Rent();
-            InternalGetViewableSettingsOrdered(settings, previousGroups, viewer);
-            ListPool<ASSGroup>.Shared.Return(previousGroups);
-            return settings;
-        }
-
-        private void InternalGetAllSettings(List<ASSBase> current, List<ASSGroup> previousGroups)
-        {
-            current.AddRange(Settings);
-            if (SubGroups == null)
-                return;
-            previousGroups.Add(this);
-            foreach (ASSGroup group in SubGroups)
-            {
-                if (previousGroups.Contains(group))
-                    throw new InvalidOperationException("ASSGroups cannot reference themselves within subgroups.");
-                group.InternalGetAllSettings(current, previousGroups);
             }
 
-            previousGroups.Remove(this);
-        }
-
-        private void InternalGetViewableSettingsOrdered(List<ASSBase> current, List<ASSGroup> previousGroups, Player viewer)
-        {
-            if (Viewers == null || Viewers(viewer))
-                current.AddRange(Settings);
-            if (SubGroups == null)
-                return;
-            previousGroups.Add(this);
-            foreach (ASSGroup group in SubGroups.Where(group => group.Viewers == null || group.Viewers(viewer)).OrderByDescending(group => group.Priority))
-            {
-                if (previousGroups.Contains(group))
-                    throw new InvalidOperationException("ASSGroups cannot reference themselves within subgroups.");
-                group.InternalGetViewableSettingsOrdered(current, previousGroups, viewer);
-            }
-
-            previousGroups.Remove(this);
+            return [];
         }
     }
 }
